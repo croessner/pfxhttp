@@ -91,7 +91,7 @@ run `pfxhttp.service` without socket activation, edit the listener to remove
 
 #### Prerequisites
 
-- Go 1.27.3 for development, CI, and release builds (module language baseline: Go 1.27).
+- Go 1.27.5 for development, CI, and release builds (module language baseline: Go 1.27).
 
 ### Running as a System Service
 
