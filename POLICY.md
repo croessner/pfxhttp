@@ -34,5 +34,5 @@ These rules are mandatory for coding changes in this repository.
 - [ ] Commit messages use the approved prefix, headline, and bullet-list body
       format.
 
-Go 1.27 toolchain contract: use exactly Go 1.27.3 and golangci-lint 2.14.0.
+Go 1.27 toolchain contract: use exactly Go 1.27.5 and golangci-lint 2.14.0.
 Run every Go test with `GOEXPERIMENT=runtimesecret`; the Makefile exports it.

@@ -13,6 +13,10 @@ services:
       network: none
     entrypoint: ["/usr/app/pfxhttp"]
     command: ["--config=/etc/pfxhttp/e2e.yml"]
+    # Keep fixture traffic on the internal Compose network even with inherited proxies.
+    environment:
+      NO_PROXY: backend
+      no_proxy: backend
     volumes:
       - ./config/pfxhttp.yml:/etc/pfxhttp/e2e.yml:ro
     depends_on:
@@ -55,6 +59,8 @@ services:
     volumes:
       - ${PFXHTTP_E2E_RUNTIME:?set PFXHTTP_E2E_RUNTIME}:/runtime
     environment:
+      NO_PROXY: backend,pfxhttp
+      no_proxy: backend,pfxhttp
       PFXHTTP_E2E_AUTH_SECRET: ${PFXHTTP_E2E_AUTH_SECRET:?set PFXHTTP_E2E_AUTH_SECRET}
     depends_on:
       - backend

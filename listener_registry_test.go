@@ -128,7 +128,9 @@ func nativeUnixSocketMap(path string) Listen {
 		Name:    concurrencyTestMap,
 		Type:    listenTypeUnix,
 		Address: path,
-		Limits:  LimitsConfig{MaxConnections: 4},
+		// A reply can reach the next client before the previous permit is released.
+		// Give each connection a slot so this test isolates listener restarts.
+		Limits: LimitsConfig{MaxConnections: 4, MaxInflightRequests: 4},
 	}
 }
 

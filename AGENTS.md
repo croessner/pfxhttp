@@ -61,5 +61,5 @@ describe the change cleanly.
 - `make race`
 - `make build-check`
 
-Go 1.27 toolchain contract: use exactly Go 1.27.3 and golangci-lint 2.14.0.
+Go 1.27 toolchain contract: use exactly Go 1.27.5 and golangci-lint 2.14.0.
 Run every Go test with `GOEXPERIMENT=runtimesecret`; the Makefile exports it.
